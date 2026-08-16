@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # 🧠 The AI's Memory (Vector Database)
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: gov-guide-qdrant
+    ports:
+      - "6333:6333" 
+      - "6334:6334" 
+    volumes:
+      - ./qdrant_storage:/qdrant/storage:z
+    restart: always
+
+  # 👤 The User Database (Relational)
+  db:
+    image: postgres:15
+    container_name: gov-guide-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: gov_guide_users
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
